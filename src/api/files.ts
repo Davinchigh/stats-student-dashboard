@@ -1,6 +1,11 @@
+// Reads an uploaded timetable file into rows of cells. Parsing those rows lives in lib.
+
 import Papa from 'papaparse'
 
-/** Reads an uploaded .csv or .xlsx file into rows of cells. */
+/**
+ * Reads an uploaded .csv or .xlsx file into rows of cells.
+ * Old .xls files are rejected with a message that tells the student how to save a newer copy.
+ */
 export async function readRows(file: File): Promise<unknown[][]> {
   const name = file.name.toLowerCase()
 
