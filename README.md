@@ -38,12 +38,26 @@ Only Day, Start, End and a course code or title are required. A single `Time` co
 npm install
 npm run dev      # start the app
 npm test         # run the parsing, scheduling and calendar tests
+npm run lint     # check the TypeScript and React code
 npm run build    # production build in dist/
 ```
 
 ## Built with
 
 React, TypeScript and Vite. [Papa Parse](https://www.papaparse.com/) reads CSV files and [read-excel-file](https://www.npmjs.com/package/read-excel-file) reads Excel files. Tests use Vitest.
+
+## How the code is organised
+
+The app is split so each folder has one job. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains the layers in plain language.
+
+* `src/types` holds the data shapes: classes, tasks, programmes, and the saved planner.
+* `src/data` holds the sample timetable and coursework.
+* `src/lib` holds pure functions for time parsing, scheduling, timetable import, calendar export, and backup checks.
+* `src/api` talks to the browser: storage, theme choice, spreadsheet files, and downloads.
+* `src/hooks` keeps React state for planner data, the clock, the theme, and short status messages.
+* `src/components` holds the widgets: forms, lists, the week grid, import preview, and dialogs.
+* `src/pages` holds the welcome screen and the dashboard.
+* `src/App.tsx` wires those pieces together.
 
 The parts worth a look:
 
