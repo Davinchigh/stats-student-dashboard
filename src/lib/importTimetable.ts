@@ -1,5 +1,7 @@
+// Turns spreadsheet rows into timetable classes, and reports rows it could not read.
+
 import { parseDay, parseTime } from './time'
-import { SESSION_TYPES, type ClassSession, type SessionType } from './types'
+import { SESSION_TYPES, type ClassSession, type SessionType } from '../types/planner'
 import { newId } from './id'
 
 /**
@@ -37,8 +39,10 @@ export interface ImportResult {
   fatal?: string
 }
 
+/** Strips a header down to letters so "Course code" and "course_code" match. */
 const normalise = (h: unknown) => String(h ?? '').toLowerCase().replace(/[^a-z]/g, '')
 
+/** Maps each known field to the first matching column index in the header row. */
 function mapHeaders(headerRow: unknown[]): Partial<Record<Field, number>> {
   const map: Partial<Record<Field, number>> = {}
   headerRow.forEach((cell, index) => {
@@ -53,12 +57,14 @@ function mapHeaders(headerRow: unknown[]): Partial<Record<Field, number>> {
   return map
 }
 
+/** Reads one cell as trimmed text, or an empty string when the column is missing. */
 function text(row: unknown[], index: number | undefined): string {
   if (index === undefined) return ''
   const v = row[index]
   return v === null || v === undefined ? '' : String(v).trim()
 }
 
+/** Maps a free-text class type onto Lecture, Tutorial, Practical, or Other. */
 function parseType(value: string): SessionType {
   const v = value.toLowerCase()
   if (!v) return 'Lecture'
@@ -77,6 +83,10 @@ function parseRange(value: string): [number, number] | null {
   return start === null || end === null ? null : [start, end]
 }
 
+/**
+ * Reads a sheet of rows into class sessions.
+ * Bad rows are listed with their spreadsheet row number. A missing required column is a fatal error.
+ */
 export function importTimetable(rows: unknown[][]): ImportResult {
   const nonEmpty = rows.filter((r) => r.some((c) => String(c ?? '').trim() !== ''))
   if (nonEmpty.length < 2) {

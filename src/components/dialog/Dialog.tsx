@@ -1,6 +1,12 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+// Accessible modal shell used by import, class, programme, and data dialogs.
 
-/** Accessible modal built on the native <dialog> element (focus trap and Esc come for free). */
+import { useEffect, useRef, type ReactNode } from 'react'
+import { CloseIcon } from '../icons/CloseIcon'
+
+/**
+ * Accessible modal built on the native dialog element (focus trap and Esc come for free).
+ * Clicking the backdrop closes it. Children render only while it is open, so forms reset next time.
+ */
 export function Dialog({
   open,
   title,
@@ -37,9 +43,7 @@ export function Dialog({
         <header className="dialog-header">
           <h2 id="dialog-title">{title}</h2>
           <button type="button" className="icon-button" onClick={onClose} aria-label="Close">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
+            <CloseIcon size={20} />
           </button>
         </header>
         {open && children}

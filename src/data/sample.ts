@@ -1,6 +1,8 @@
-import { newId } from './id'
-import { isoDate } from './time'
-import type { ClassSession, Day, Programme, SessionType, Task } from './types'
+// Example timetable and coursework so a student can try the dashboard before uploading a file.
+
+import { newId } from '../lib/id'
+import { isoDate } from '../lib/time'
+import type { ClassSession, Day, Programme, SessionType, Task } from '../types/planner'
 
 /** An example second-year statistics timetable, so people can try the app before uploading their own. */
 const ROWS: [Day, string, string, string, string, SessionType, string][] = [
@@ -16,8 +18,13 @@ const ROWS: [Day, string, string, string, string, SessionType, string][] = [
   [4, '11:30', '13:30', 'DCIT 203', 'Database Systems', 'Practical', 'Computer Lab 1'],
 ]
 
+/**
+ * Turns "07:30" into minutes after midnight.
+ * Sample rows are written as clock times so the table above stays easy to read.
+ */
 const toMinutes = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3))
 
+/** Builds the sample week of classes, with a fresh id on each row. */
 export function sampleTimetable(): ClassSession[] {
   return ROWS.map(([day, start, end, courseCode, courseTitle, type, venue]) => ({
     id: newId(),
