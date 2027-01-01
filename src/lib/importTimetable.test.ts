@@ -1,3 +1,5 @@
+// Tests for time parsing, timetable import, and clash detection.
+
 import { describe, expect, it } from 'vitest'
 import { findClashes, importTimetable } from './importTimetable'
 import { formatDuration, parseDay, parseTime } from './time'

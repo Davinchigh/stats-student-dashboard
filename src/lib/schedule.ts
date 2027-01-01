@@ -1,5 +1,7 @@
+// Works out the next class, today's list, free gaps, grouped tasks, and the week numbers.
+
 import { dayOf, isoDate, minutesOf, parseLocal } from './time'
-import type { ClassSession, Programme, Task } from './types'
+import type { ClassSession, CourseOption, Programme, Task } from '../types/planner'
 
 export interface NextUp {
   session: ClassSession
@@ -33,6 +35,7 @@ export function nextUp(sessions: ClassSession[], now: Date): NextUp | null {
   return null
 }
 
+/** Classes on one weekday, earliest first. */
 export function classesOn(sessions: ClassSession[], day: number): ClassSession[] {
   return sessions.filter((s) => s.day === day).sort((a, b) => a.start - b.start)
 }
@@ -49,6 +52,10 @@ export function upcomingProgrammes(programmes: Programme[], now: Date, withinDay
 
 export type TaskGroup = 'Overdue' | 'Due this week' | 'Later' | 'Done'
 
+/**
+ * Sorts tasks into overdue, due this week, later, and done.
+ * Done items are newest first so recently finished work is easy to find.
+ */
 export function groupTasks(tasks: Task[], now: Date): Record<TaskGroup, Task[]> {
   const weekAhead = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 7, 23, 59)
   const groups: Record<TaskGroup, Task[]> = { Overdue: [], 'Due this week': [], Later: [], Done: [] }
@@ -65,7 +72,7 @@ export function groupTasks(tasks: Task[], now: Date): Record<TaskGroup, Task[]> 
 }
 
 /** Unique course codes from the timetable, for the assignment form. */
-export function courseList(sessions: ClassSession[]): { code: string; title: string }[] {
+export function courseList(sessions: ClassSession[]): CourseOption[] {
   const seen = new Map<string, string>()
   for (const s of sessions) if (!seen.has(s.courseCode)) seen.set(s.courseCode, s.courseTitle)
   return [...seen.entries()].map(([code, title]) => ({ code, title })).sort((a, b) => a.code.localeCompare(b.code))

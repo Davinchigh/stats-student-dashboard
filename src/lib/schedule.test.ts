@@ -1,8 +1,11 @@
+// Tests for free gaps, week numbers, and the calendar export.
+
 import { describe, expect, it } from 'vitest'
 import { buildIcs, nextDateFor } from './ics'
 import { freeGaps, weekStats } from './schedule'
-import type { ClassSession, Task } from './types'
+import type { ClassSession, Task } from '../types/planner'
 
+/** Builds a class session for the tests, with sensible defaults for unused fields. */
 const cls = (day: number, start: number, end: number, code = 'STAT 221'): ClassSession => ({
   id: `${code}-${day}-${start}`, day: day as ClassSession['day'], start, end, courseCode: code, courseTitle: 'Probability, part II', type: 'Lecture', venue: 'JQB 19', lecturer: '',
 })

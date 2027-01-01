@@ -1,3 +1,5 @@
+// Shared shapes for the planner: classes, tasks, programmes, and the saved data object.
+
 /** Days are numbered Monday = 0 through Sunday = 6. */
 export type Day = 0 | 1 | 2 | 3 | 4 | 5 | 6
 
@@ -23,6 +25,7 @@ export interface ClassSession {
 export type TaskKind = 'Assignment' | 'Homework' | 'Project' | 'Quiz or exam' | 'Reading'
 export const TASK_KINDS: TaskKind[] = ['Assignment', 'Homework', 'Project', 'Quiz or exam', 'Reading']
 
+/** A piece of coursework the student is tracking. */
 export interface Task {
   id: string
   title: string
@@ -46,6 +49,13 @@ export interface Programme {
   venue: string
 }
 
+/** A course code and title, used to fill the assignment form. */
+export interface CourseOption {
+  code: string
+  title: string
+}
+
+/** Everything the app keeps in this browser. */
 export interface AppData {
   version: 1
   sessions: ClassSession[]
@@ -54,3 +64,11 @@ export interface AppData {
 }
 
 export const EMPTY_DATA: AppData = { version: 1, sessions: [], tasks: [], programmes: [] }
+
+/** Which dialog is open, if any. */
+export type PlannerModal =
+  | { kind: 'import' }
+  | { kind: 'class'; session?: ClassSession }
+  | { kind: 'programme' }
+  | { kind: 'data' }
+  | null

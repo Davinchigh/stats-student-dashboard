@@ -1,4 +1,6 @@
-import type { Day } from './types'
+// Parses and formats the days, times, and dates the planner shows and imports.
+
+import type { Day } from '../types/planner'
 
 const DAY_ALIASES: Record<string, Day> = {
   mon: 0, monday: 0,
@@ -54,6 +56,7 @@ export function parseTime(value: unknown): number | null {
   return fromHHMM(hours, minutes)
 }
 
+/** Builds minutes after midnight, or null when the hour or minute is out of range. */
 function fromHHMM(hours: number, minutes: number): number | null {
   if (hours > 23 || minutes > 59) return null
   return hours * 60 + minutes
@@ -76,6 +79,7 @@ export function dayOf(date: Date): Day {
   return ((date.getDay() + 6) % 7) as Day
 }
 
+/** Minutes after midnight for a Date, using the local clock. */
 export function minutesOf(date: Date): number {
   return date.getHours() * 60 + date.getMinutes()
 }
@@ -117,6 +121,7 @@ export function formatDue(due: Date, now: Date): string {
   return `${label}, ${time}`
 }
 
+/** Midnight at the start of the given local date, used when comparing calendar days. */
 export function startOfDay(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate())
 }

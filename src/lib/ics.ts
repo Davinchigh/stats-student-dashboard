@@ -1,11 +1,14 @@
+// Builds an .ics calendar file from the weekly timetable.
+
 import { dayOf } from './time'
-import type { ClassSession } from './types'
+import type { ClassSession } from '../types/planner'
 
 /** Escapes text for an iCalendar value (RFC 5545, section 3.3.11). */
 function esc(text: string): string {
   return text.replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n')
 }
 
+/** Pads a number to two digits for calendar timestamps. */
 const pad = (n: number) => String(n).padStart(2, '0')
 
 /** Local "floating" date-time, so a 9:30 class stays 9:30 wherever the calendar app is. */
