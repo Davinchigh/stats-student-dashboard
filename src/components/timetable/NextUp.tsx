@@ -1,9 +1,13 @@
-import { nextUp } from '../lib/schedule'
-import { DAY_NAMES, DAY_SHORT, type ClassSession } from '../lib/types'
+// The next class card: course, time, venue, and a countdown ring.
 
-const formatDayShort = (d: number) => DAY_SHORT[d]
-import { formatDuration, formatTime } from '../lib/time'
+import { nextUp } from '../../lib/schedule'
+import { formatDuration, formatTime } from '../../lib/time'
+import { DAY_NAMES, DAY_SHORT, type ClassSession } from '../../types/planner'
 
+/**
+ * Shows the class happening now, or the next one coming up.
+ * The ring fills as the class progresses, or as the start time gets closer.
+ */
 export function NextUp({ sessions, now }: { sessions: ClassSession[]; now: Date }) {
   const next = nextUp(sessions, now)
 
@@ -34,7 +38,7 @@ export function NextUp({ sessions, now }: { sessions: ClassSession[]; now: Date 
       <svg className="next-ring" viewBox="0 0 80 80" aria-hidden="true">
         <circle cx="40" cy="40" r="34" className="next-ring-track" />
         <circle cx="40" cy="40" r="34" className="next-ring-fill" strokeDasharray={C} strokeDashoffset={C * (1 - fill)} />
-        <text x="40" y="45" textAnchor="middle">{ongoing ? `${Math.round(fill * 100)}%` : daysAway === 0 ? formatDuration(minutes) : daysAway === 1 ? 'tmrw' : formatDayShort(s.day)}</text>
+        <text x="40" y="45" textAnchor="middle">{ongoing ? `${Math.round(fill * 100)}%` : daysAway === 0 ? formatDuration(minutes) : daysAway === 1 ? 'tmrw' : DAY_SHORT[s.day]}</text>
       </svg>
       <p className="next-label">{ongoing ? 'Now' : 'Next class'}</p>
       <h2 className="next-code">{s.courseCode}</h2>

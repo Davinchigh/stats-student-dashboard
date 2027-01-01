@@ -1,5 +1,7 @@
-import { weekStats } from '../lib/schedule'
-import type { ClassSession, Task } from '../lib/types'
+// Four numbers at the top of the dashboard: classes, hours, due work, and overdue work.
+
+import { weekStats } from '../../lib/schedule'
+import type { ClassSession, Task } from '../../types/planner'
 
 /** Four numbers that say how full the week is. */
 export function WeekStats({ sessions, tasks, now }: { sessions: ClassSession[]; tasks: Task[]; now: Date }) {
